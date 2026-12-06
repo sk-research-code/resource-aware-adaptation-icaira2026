@@ -1,0 +1,43 @@
+task: detection
+
+evaluator:
+  type: CocoEvaluator
+  iou_types: ['bbox', ]
+
+num_classes: 4
+remap_mscoco_category: False
+
+train_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: dataset/HIT-UAV/images_train
+    ann_file: dataset/HIT-UAV/annotations/instances_train.json
+    return_masks: False
+  shuffle: True
+  total_batch_size: 32   # pinned for determinism (base default is 64); full@bs32 peaks ~17GB on V100-32GB
+  num_workers: 2         # 2 workers (not 4) to halve /dev/shm footprint under 2 concurrent runs.
+                         # Paired with file_descriptor sharing + RLIMIT_NOFILE=65536 (set in
+                         # run_pilot_train.py): file_descriptor UNLINKS its shm files immediately
+                         # (bounded, in-flight-only) unlike file_system which leaks them -> no shm
+                         # exhaustion; raised FD cap avoids the original exhaustion crash. num_workers=0
+                         # was crash-free but too slow for the campaign.
+  drop_last: True
+  collate_fn:
+    type: BatchImageCollateFunction
+
+val_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: dataset/HIT-UAV/images_val
+    ann_file: dataset/HIT-UAV/annotations/instances_val.json
+    return_masks: False
+  shuffle: False
+  total_batch_size: 16   # reduced from 64: the batch-64 eval was the /dev/shm spike that
+                         # crashed concurrent runs. Val batch size does NOT affect the COCO AP
+                         # metric (computed over the whole set), only memory/speed -> free robustness.
+  num_workers: 2
+  drop_last: False
+  collate_fn:
+    type: BatchImageCollateFunction

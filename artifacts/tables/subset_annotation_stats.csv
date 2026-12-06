@@ -1,0 +1,5 @@
+split,seed,images,annotations,Person,Car,Bicycle,OtherVehicle,small,medium,large,small_pct,medium_pct,large_pct,Person_small,Person_medium,Person_large,Car_small,Car_medium,Car_large,Bicycle_small,Bicycle_medium,Bicycle_large,OtherVehicle_small,OtherVehicle_medium,OtherVehicle_large
+full,,2029,17518,8533,5253,3630,102,12212,5044,262,69.71,28.79,1.5,8512,21,0,1252,3749,252,2439,1191,0,9,83,10
+10% seed0,0,203,2063,662,762,621,18,1302,726,35,63.11,35.19,1.7,660,2,0,178,549,35,464,157,0,0,18,0
+10% seed1,1,203,1769,552,666,531,20,1099,642,28,62.13,36.29,1.58,552,0,0,183,456,27,362,169,0,2,17,1
+10% seed2,2,203,2098,610,775,688,25,1345,711,42,64.11,33.89,2.0,609,1,0,194,544,37,541,147,0,1,19,5

@@ -1,0 +1,11 @@
+{
+  "strategy": "full",
+  "budget": 10,
+  "seed": 0,
+  "epochs": 3,
+  "device": "cuda:0",
+  "trainable_parameters": 10224292,
+  "total_parameters": 10224293,
+  "trainable_percent": 100.0,
+  "measurement": "torch.cuda.reset_peak_memory_stats before solver.fit; max_memory_allocated and max_memory_reserved after solver.fit"
+}

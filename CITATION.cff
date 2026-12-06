@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the ICAIRA paper when using this research code."
+type: software
+title: "Resource-Aware Adaptation of RT-DETRv4: Research Code"
+authors:
+  - family-names: Kakaraparty
+    given-names: Sashank
+version: "1.0.0"
+license: Apache-2.0
+preferred-citation:
+  type: conference-paper
+  title: "Resource-Aware Adaptation of RT-DETRv4 Under Limited Annotations: Evidence from Thermal UAV Imagery"
+  authors:
+    - family-names: Kakaraparty
+      given-names: Sashank
+  conference:
+    name: "2026 International Conference on Artificial Intelligence Research and Application (ICAIRA)"
+  year: 2026
+  start: "1260"
+  end: "1264"
+  doi: 10.1109/ICAIRA72375.2026.11769106
+  url: https://ieeexplore.ieee.org/document/11769106

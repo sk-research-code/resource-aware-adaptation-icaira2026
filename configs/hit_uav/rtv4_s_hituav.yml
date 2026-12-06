@@ -1,0 +1,54 @@
+# RT-DETRv4-S fine-tuning recipe for the HIT-UAV ICAIRA pilot.
+#
+# Deliberately built on the pure D-FINE base config (dfine_hgnetv2_s_coco.yml),
+# NOT rtv4_hgnetv2_s_coco.yml. The rtv4 overlay unconditionally sets
+# RTv4Criterion.losses to include 'distill' and weight_dict.loss_distill=10.0
+# even when no teacher_model block is defined -- that would satisfy "no
+# teacher forward pass occurs" but would still leak a loss_distill key into
+# the logs (at 0.0 value), violating the plan's stricter "no loss_distill
+# term appears in the logs" requirement. Building on the D-FINE base instead
+# means there is no teacher_model / distill anything anywhere in the config
+# graph -- it structurally cannot appear. Architecture (backbone/encoder/
+# decoder hyperparameters) is identical between the two, so the released
+# RT-DETRv4-S checkpoint's weights still load correctly via `-t`.
+#
+# Epoch budget below is a STARTING POINT -- Day 1's smoke test measures real
+# per-epoch wall time on 2xV100, and the actual run scripts override
+# `epoches` per budget (10% vs 100%) via CLI -u once that number is known.
+
+__include__: [
+  '../../RT-DETRv4/configs/dfine/dfine_hgnetv2_s_coco.yml',
+  './dataset_hit_uav.yml',
+]
+
+output_dir: runs/PLACEHOLDER
+
+# Learning-rate schedule.
+#
+# WARNING: the D-FINE base we inherit from sets flat_epoch=4000000 AND
+# lr_gamma=1, which means constant LR forever (flat phase never ends, and
+# min_lr == init_lr). That is a hobbled schedule. We therefore let the
+# LAUNCHER (tools/run_pilot_train.py) compute a real warmup -> flat -> cosine
+# -> no-aug schedule from the chosen epoch count, and override these keys per
+# run. The values below are only sane fallbacks if the config is used directly
+# without the launcher. lr_gamma=0.5 matches the RTv4 recipe (min_lr = 0.5*init_lr).
+lrsheduler: flatcosine
+lr_gamma: 0.5
+epoches: 72
+flat_epoch: 36
+no_aug_epoch: 8
+warmup_iter: 100
+
+optimizer:
+  type: AdamW
+  params:
+    - params: '^(?=.*backbone)(?!.*norm|bn).*$'
+      lr: 0.0001
+    - params: '^(?=.*backbone)(?=.*norm|bn).*$'
+      lr: 0.0001
+      weight_decay: 0.
+    - params: '^(?=.*(?:encoder|decoder))(?=.*(?:norm|bn|bias)).*$'
+      weight_decay: 0.
+  lr: 0.0002
+  betas: [0.9, 0.999]
+  weight_decay: 0.0001

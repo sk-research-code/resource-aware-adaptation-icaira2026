@@ -1,0 +1,30 @@
+{
+  "seed": 1,
+  "full_train_images": 2029,
+  "full_train_annotations": 17518,
+  "subset_images": 203,
+  "subset_annotations": 1769,
+  "per_class": {
+    "Person": {
+      "full_instances": 8533,
+      "subset_instances": 552,
+      "subset_pct_of_full": 6.47
+    },
+    "Car": {
+      "full_instances": 5253,
+      "subset_instances": 666,
+      "subset_pct_of_full": 12.68
+    },
+    "Bicycle": {
+      "full_instances": 3630,
+      "subset_instances": 531,
+      "subset_pct_of_full": 14.63
+    },
+    "OtherVehicle": {
+      "full_instances": 102,
+      "subset_instances": 20,
+      "subset_pct_of_full": 19.61
+    }
+  },
+  "budget": 0.1
+}

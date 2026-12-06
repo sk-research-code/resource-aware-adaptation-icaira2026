@@ -1,0 +1,24 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+RT-DETRv4/
+dataset/
+checkpoints/
+pretrain/
+tools/pretrain/
+runs/
+*.pth
+*.pt
+*.onnx
+*.log
+/outputs/
+
+# Local paper and release drafts.
+/*.pdf
+/*.zip
+/RELEASE_NOTES.md
+/rtdetrv4-research-release/
