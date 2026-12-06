@@ -1,5 +1,7 @@
 # Resource-aware fine-tuning of RT-DETRv4
 
+Code and reference results for the paper ["Resource-Aware Adaptation of RT-DETRv4 Under Limited Annotations: Evidence from Thermal UAV Imagery"](https://ieeexplore.ieee.org/document/11769106), published at ICAIRA 2026.
+
 Research code and reference results for adapting RT-DETRv4-S from COCO to HIT-UAV thermal imagery. The study compares heads-only, decoder-plus-heads, and full fine-tuning under limited annotations.
 
 Release v1.0.0.
